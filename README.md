@@ -19,6 +19,7 @@ csc360-final/
 │   │       ├── Main.java                        # Application entrypoint
 │   │       ├── controllers/                     # Application flow and user interaction logic
 │   │       ├── models/                          # Drink data, order details, and pricing logic
+│   │       │   └── factories/                   # BeverageFactory and concrete drink factories
 │   │       └── views/                           # Console menus, prompts, and receipt displays
 │   └── test/
 │       └── java/edu/neumont/csc360/coffeestand/ # Unit test suites
@@ -31,6 +32,12 @@ csc360-final/
 - **Controllers**: Connect the views and models to run the ordering loop.
 - **Main**: Application entrypoint.
 - **Tests**: Verify that orders and pricing calculations work as expected.
+
+## Design Patterns
+
+### Creational — Factory Method
+- **How it works:** `BeverageFactory` (abstract Creator) handles shared ordering steps like validating the requested `Size` (defaulting `null` to `MEDIUM`), then delegates drink instantiation to its subclasses (`CoffeeFactory`, `TeaFactory`, and `SteamerFactory`) through `createBeverage(Size)`. Each concrete factory returns a `Coffee`, `Tea`, or `Steamer` behind the `Beverage` interface.
+- **Why it helps:** Decouples object creation from the rest of the application so callers only depend on `Beverage` and `BeverageFactory`. Adding a new drink later only requires creating a new `Beverage` and `BeverageFactory` subclass without changing existing ordering or validation code.
 
 ## Building and Running
 
@@ -51,7 +58,7 @@ java -jar target/coffeestand-1.0.0-SNAPSHOT.jar
 
 ## Future Plans
 
-- **Design Patterns**: Integrate three design patterns (one Creational, one Structural, and one Behavioral).
+- **Design Patterns**: Integrate the remaining Structural and Behavioral patterns alongside Factory Method.
 - **Interactive Console**: Build out the step-by-step menu for ordering, customizing, and checking out.
 - **Testing**: Write unit tests to ensure orders and totals calculate correctly.
 - **Deployment**: Package the application into a deployable distribution (standalone executable or container).
