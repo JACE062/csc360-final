@@ -1,4 +1,4 @@
-package edu.neumont.csc360.coffeestand.models.decorators;
+package edu.neumont.csc360.coffeestand.models;
 
 public enum MilkType {
     WHOLE(0.00),

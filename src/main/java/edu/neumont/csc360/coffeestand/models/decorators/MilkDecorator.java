@@ -1,6 +1,7 @@
 package edu.neumont.csc360.coffeestand.models.decorators;
 
 import edu.neumont.csc360.coffeestand.models.Beverage;
+import edu.neumont.csc360.coffeestand.models.MilkType;
 // Concrete Decorator - Extends Base Decorator and adds own contribution to wrapped Beverage
 public class MilkDecorator extends BeverageDecorator {
     private final MilkType milkType;

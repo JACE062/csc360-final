@@ -1,17 +1,19 @@
 package edu.neumont.csc360.coffeestand.models;
 
-// Concrete Product - Implements product interface (Factory Method Pattern)
+// Concrete Product - Concrete Object that can be built (Builder Pattern)
 // Concrete Component - Implements core, undecorated behavior for decorators to wrap (Decorator Pattern)
 public class Coffee implements Beverage {
     private final Size size;
+    private final RoastType roastType;
 
-    public Coffee(Size size) {
-        this.size = size;
+    public Coffee(Size size, RoastType roastType) {
+        this.size = size != null ? size : Size.MEDIUM;
+        this.roastType = (roastType != null) ? roastType : RoastType.MEDIUM;
     }
 
     @Override
     public String getDescription() {
-        return "Coffee - " + size;
+        return roastType + " Roast Coffee - " + size;
     }
 
     @Override
