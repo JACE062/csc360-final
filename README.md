@@ -20,7 +20,8 @@ csc360-final/
 │   │       ├── controllers/                     # Application flow and user interaction logic
 │   │       ├── models/                          # Drink data, order details, and pricing logic
 │   │       │   ├── builders/                    # BeverageBuilder, CustomBeverageBuilder, and Barista director
-│   │       │   └── decorators/                  # BeverageDecorator and concrete add-on decorators
+│   │       │   ├── decorators/                  # BeverageDecorator and concrete add-on decorators
+│   │       │   └── payments/                    # PaymentStrategy, concrete payment methods, and Checkout context
 │   │       └── views/                           # Console menus, prompts, and receipt displays
 │   └── test/
 │       └── java/edu/neumont/csc360/coffeestand/ # Unit test suites
@@ -44,6 +45,10 @@ csc360-final/
 - **How it works:** `BeverageDecorator` (abstract Base Decorator) both implements and wraps `Beverage` (guarding against `null`), allowing concrete decorators (`MilkDecorator`, `SyrupDecorator`, `WhippedCreamDecorator`, and `EspressoShotDecorator`) to dynamically layer add-ons onto any base drink or already-decorated drink. Each decorator delegates to the wrapped `Beverage` and appends its own receipt line and cost.
 - **Why it helps:** Avoids a subclass explosion for every drink-and-add-on combination. Any add-on can be combined with any `Beverage` at runtime, in any order or stacked multiple times (such as extra espresso shots), without modifying existing drink classes.
 
+### Behavioral — Strategy
+- **How it works:** `PaymentStrategy` (Strategy interface) defines the `pay(double)` and `getMethodName()` contract implemented by `CashPayment`, `CardPayment`, and `LoyaltyPointsPayment` (Concrete Strategies), each encapsulating its own payment validation and calculation logic and returning a `PaymentResult`. `Checkout` (Context) holds a `PaymentStrategy` that can be swapped at runtime via `setPaymentStrategy(PaymentStrategy)` and applies it to a `Beverage` through `payForBeverage(Beverage)`.
+- **Why it helps:** Keeps checkout logic decoupled from individual payment algorithms (no conditional branching per payment method), makes switching payment methods at runtime effortless (e.g., retrying with another method after a decline), and lets new payment options be added without modifying `Checkout`.
+
 ## Building and Running
 
 ### Prerequisites
@@ -63,7 +68,6 @@ java -jar target/coffeestand-1.0.0-SNAPSHOT.jar
 
 ## Future Plans
 
-- **Design Patterns**: Integrate the remaining Behavioral pattern alongside Builder and Decorator.
 - **Interactive Console**: Build out the step-by-step menu for ordering, customizing, and checking out.
 - **Testing**: Write unit tests to ensure orders and totals calculate correctly.
 - **Deployment**: Package the application into a deployable distribution (standalone executable or container).
