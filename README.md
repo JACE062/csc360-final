@@ -12,6 +12,7 @@ The project is built with **Maven** and organized using an **MVC (Model-View-Con
 
 ```text
 csc360-final/
+├── Dockerfile                                   # Multi-stage container build
 ├── pom.xml                                      # Maven project configuration and dependencies
 ├── src/
 │   ├── main/
@@ -66,8 +67,13 @@ java -jar target/coffeestand-1.0.0-SNAPSHOT.jar
 ```
 *(Or run `Main.java` directly from your IDE.)*
 
-## Future Plans
+### Run Tests
+```bash
+mvn test
+```
 
-- **Interactive Console**: Build out the step-by-step menu for ordering, customizing, and checking out.
-- **Testing**: Write unit tests to ensure orders and totals calculate correctly.
-- **Deployment**: Package the application into a deployable distribution (standalone executable or container).
+### Run with Docker
+```bash
+docker build -t coffeestand .
+docker run -it coffeestand
+```

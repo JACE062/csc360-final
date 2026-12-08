@@ -1,0 +1,8 @@
+.git
+.gitignore
+target/
+out/
+bin/
+.idea/
+.vscode/
+*.md
